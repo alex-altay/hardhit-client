@@ -8,10 +8,10 @@
     >
       <div class="mb-8 flex flex-row items-center justify-center">
         <UiIconInstagram
-          class="mr-2 w-8 h-auto transition-colors group-hover:text-brand-primary group-focus-visible:text-brand-primary hover-hop"
+          class="mr-2 w-8 h-auto lg:mr-3 lg:w-12 transition-colors group-hover:text-brand-primary group-focus-visible:text-brand-primary hover-hop"
           aria-hidden="true"
         />
-        <p class="font-bold">Instagram</p>
+        <p class="font-bold lg:text-[2.5rem] lg:leading-tight">Instagram</p>
       </div>
       <div class="w-full p-5 bg-elevated dark:bg-[#141414]">
         <div class="mx-auto w-[min(800px,100%)]">

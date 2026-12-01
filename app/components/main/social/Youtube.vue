@@ -8,10 +8,10 @@
     >
       <div class="mb-8 flex flex-row items-center justify-center">
         <UiIconYoutube
-          class="mr-2 w-8 h-auto transition-colors group-hover:text-brand-primary group-focus-visible:text-brand-primary hover-hop"
+          class="mr-2 w-8 h-auto lg:mr-3 lg:w-12 transition-colors group-hover:text-brand-primary group-focus-visible:text-brand-primary hover-hop"
           aria-hidden="true"
         />
-        <p class="font-bold">Youtube</p>
+        <p class="font-bold lg:text-[2.5rem] lg:leading-tight">Youtube</p>
       </div>
       <div class="w-full p-5 bg-elevated dark:bg-[#141414]">
         <div class="mb-8 rounded-2xl overflow-hidden isolate">
