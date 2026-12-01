@@ -47,19 +47,22 @@
           :ui="{ base: 'cursor-pointer' }"
           class="absolute sm:static right-0 top-4"
         />
-        <a
-          :href="BUILT_BY.url"
-          target="_blank"
-          rel="noopener"
-          :aria-label="`Built by ${BUILT_BY.name}, 2026 (opens in new tab)`"
-          class="group text-default/75 hover:text-default transition-colors"
-        >
-          Built by
-          <span class="glitch-text glitch-on-hover" :data-text="BUILT_BY.name">{{
-            BUILT_BY.name
-          }}</span
-          >, 2026
-        </a>
+        <div class="flex flex-col items-start gap-4 md:items-end md:gap-1">
+          <span class="text-default/75">Design by Hard Hit Mag</span>
+          <a
+            :href="BUILT_BY.url"
+            target="_blank"
+            rel="noopener"
+            :aria-label="`Built by ${BUILT_BY.name}, 2026 (opens in new tab)`"
+            class="group text-default/75 hover:text-default transition-colors"
+          >
+            Built by
+            <span class="glitch-text glitch-on-hover" :data-text="BUILT_BY.name">{{
+              BUILT_BY.name
+            }}</span
+            >, 2026
+          </a>
+        </div>
       </div>
     </div>
   </UFooter>
