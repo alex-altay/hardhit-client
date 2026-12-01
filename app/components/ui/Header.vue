@@ -25,6 +25,10 @@
         :items="desktopItems"
         :ui="{ link: linkClass, linkLabel: linkLabelClass }"
       />
+      <UColorModeButton
+        class="hidden xl:inline-flex ms-3 -me-2 p-2 cursor-pointer text-muted hover:text-highlighted hover:bg-transparent active:bg-transparent focus-visible:bg-transparent"
+        :ui="{ leadingIcon: 'size-5' }"
+      />
     </template>
 
     <template #body>
