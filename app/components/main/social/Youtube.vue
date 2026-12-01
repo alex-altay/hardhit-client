@@ -13,7 +13,7 @@
         />
         <p class="font-bold">Youtube</p>
       </div>
-      <div class="w-full p-5 bg-elevated">
+      <div class="w-full p-5 bg-elevated dark:bg-[#141414]">
         <div class="mb-8 rounded-2xl overflow-hidden isolate">
           <NuxtImg
             :src="getMediaLink(youtube.banner)"

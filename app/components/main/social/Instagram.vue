@@ -13,7 +13,7 @@
         />
         <p class="font-bold">Instagram</p>
       </div>
-      <div class="w-full p-5 bg-elevated">
+      <div class="w-full p-5 bg-elevated dark:bg-[#141414]">
         <div class="mx-auto w-[min(800px,100%)]">
           <div class="flex flex-row gap-6">
             <UAvatar
