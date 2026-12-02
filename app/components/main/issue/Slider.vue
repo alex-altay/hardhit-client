@@ -1,11 +1,9 @@
 <template>
-  <div
-    class="relative max-w-screen h-full overflow-hidden scrollbar-none [&::-webkit-scrollbar]:hidden"
-  >
+  <div class="relative max-w-screen h-full max-lg:overflow-hidden lg:flex lg:items-center lg:gap-4">
     <button
       type="button"
-      :class="{ hidden: !canScrollLeft }"
-      class="absolute left-0 top-[calc(50%-0.25rem)] z-10 size-8 cursor-pointer rounded-full outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-white"
+      :class="{ invisible: !canScrollLeft }"
+      class="left-0 absolute top-[calc(50%-0.25rem)] z-10 max-lg:focus-visible:-outline-offset-2 max-lg:focus-visible:outline-white lg:static lg:shrink-0 lg:mt-4 size-8 cursor-pointer rounded-full"
       aria-label="Previous issue"
       @click.stop="selectPrevious"
     >
@@ -13,7 +11,7 @@
     </button>
     <div
       ref="strip"
-      class="relative flex gap-5 pt-4 min-w-full overflow-x-auto scrollbar-none [&::-webkit-scrollbar]:hidden"
+      class="relative flex min-w-full lg:min-w-0 lg:flex-1 gap-5 pt-4 overflow-x-auto scrollbar-none [&::-webkit-scrollbar]:hidden"
     >
       <MainIssueCard
         v-for="(issue, index) in issues"
@@ -25,8 +23,8 @@
     </div>
     <button
       type="button"
-      :class="{ hidden: !canScrollRight }"
-      class="absolute right-0 top-[calc(50%-0.25rem)] z-10 size-8 rotate-180 cursor-pointer rounded-full outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-white"
+      :class="{ invisible: !canScrollRight }"
+      class="right-0 absolute top-[calc(50%-0.25rem)] z-10 max-lg:focus-visible:-outline-offset-2 max-lg:focus-visible:outline-white lg:static lg:shrink-0 lg:mt-4 size-8 rotate-180 cursor-pointer rounded-full"
       aria-label="Next issue"
       @click.stop="selectNext"
     >
