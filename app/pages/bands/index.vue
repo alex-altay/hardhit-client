@@ -21,7 +21,7 @@
         />
         <div class="flex flex-row flex-wrap justify-between items-center gap-4">
           <nav
-            class="min-w-0 flex-1 flex flex-row flex-wrap items-center gap-x-3 gap-y-1"
+            class="min-w-0 flex-1 flex flex-row flex-wrap items-center gap-x-2 sm:gap-x-3 gap-y-1"
             aria-label="Jump to letter"
           >
             <span class="mr-1">Jump to letter:</span>
