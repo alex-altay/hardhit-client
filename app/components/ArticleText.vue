@@ -17,7 +17,7 @@ defineProps<{ value?: string | null }>()
   line-height: 1.7;
 }
 
-.article-text :deep(p:has(> img)) {
+.article-text :deep(p:has(> :is(img, video))) {
   max-width: none;
   margin-block: 3rem;
 }
@@ -30,7 +30,7 @@ defineProps<{ value?: string | null }>()
   margin-bottom: 0;
 }
 
-.article-text :deep(img) {
+.article-text :deep(:is(img, video)) {
   margin-bottom: 0;
 }
 

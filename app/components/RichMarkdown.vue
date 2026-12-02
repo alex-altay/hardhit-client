@@ -1,10 +1,11 @@
 <template>
-  <Markdown v-if="value" :value="value" :plugins="plugins" />
+  <Markdown v-if="value" :value="value" :plugins="plugins" :components="components" />
 </template>
 
 <script setup lang="ts">
 import breaks from '@comark/nuxt/plugins/breaks'
 import security from '@comark/nuxt/plugins/security'
+import RichMarkdownLink from './RichMarkdownLink.vue'
 
 defineProps<{ value?: string | null }>()
 
@@ -53,4 +54,6 @@ const plugins = [
     allowDataImages: false,
   }),
 ]
+
+const components = { a: RichMarkdownLink }
 </script>
