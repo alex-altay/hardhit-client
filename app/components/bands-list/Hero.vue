@@ -2,29 +2,31 @@
   <div class="@container">
     <div
       ref="track"
-      class="bands-hero-motion:h-[calc(56.25cqw*(2+var(--hold-length)))]"
+      class="bands-hero-motion:h-[calc(56.25cqw*(2+var(--hold-length)))] bands-hero-tall-motion:h-[calc((100svh-var(--ui-header-height))*(2+var(--hold-length)))]"
       :style="{ '--hold-length': BACKGROUND_HOLD_LENGTH }"
     >
       <div
         ref="heroContainer"
-        class="@container relative bands-hero-motion:sticky bands-hero-motion:top-(--ui-header-height) w-full aspect-video overflow-hidden"
+        class="@container relative bands-hero-motion:sticky bands-hero-motion:top-(--ui-header-height) bands-hero-tall-motion:sticky bands-hero-tall-motion:top-(--ui-header-height) w-full aspect-video max-md:portrait:aspect-auto max-md:portrait:h-[calc(100dvh-var(--ui-header-height))] overflow-hidden"
       >
         <NuxtImg
           :src="getMediaLink(hero.backgroundPhoto)"
           alt=""
           class="absolute inset-0 h-full w-full object-cover"
-          sizes="xs:100vw sm:100vw md:100vw lg:100vw xl:100vw 2xl:1920px"
+          sizes="xs:300vw sm:300vw md:100vw lg:100vw xl:100vw 2xl:1920px"
           format="webp"
           fetchpriority="high"
           preload
         />
-        <BandsListHeroCard
-          v-for="(band, index) in hero.bands.slice(0, CARD_LAYOUT.length)"
-          :key="index"
-          :band
-          class="absolute w-1/4"
-          :style="getCardStyle(CARD_LAYOUT[index]!)"
-        />
+        <div class="@container absolute inset-x-0 top-1/2 -translate-y-1/2 aspect-video">
+          <BandsListHeroCard
+            v-for="(band, index) in hero.bands.slice(0, CARD_LAYOUT.length)"
+            :key="index"
+            :band
+            class="absolute w-1/4"
+            :style="getCardStyle(CARD_LAYOUT[index]!)"
+          />
+        </div>
         <UiScrollDownButton
           class="absolute top-[min(calc(100vh-var(--ui-header-height)-4rem),calc(100%-4rem))] left-1/2 z-10 -translate-x-1/2"
           :scroll-target-id="scrollTargetId"
@@ -75,7 +77,7 @@ function getCardStyle({ x, y, rotate, z }: CardPlacement) {
     rotate: `${rotate}deg`,
     zIndex: z,
     '--flight': `clamp(0, (var(--spread, 0) - ${flightStart}) / ${FLIGHT_DURATION_PART}, 1)`,
-    translate: `calc(-50% + ${dx}cqw * var(--flight)) calc(-50% + ${dy}cqw * var(--flight))`,
+    translate: `calc(-50% + ${dx}cqw * var(--flight) * var(--flight-scale, 1)) calc(-50% + ${dy}cqw * var(--flight) * var(--flight-scale, 1))`,
   }
 }
 
@@ -94,6 +96,8 @@ function updateSpread() {
   const distanceTravelled = stickyTop - track.value.getBoundingClientRect().top
   const progress = Math.min(Math.max(distanceTravelled / hero.offsetHeight, 0), 1)
   hero.style.setProperty('--spread', progress.toFixed(3))
+  const flightScale = Math.max(hero.offsetHeight / (hero.offsetWidth * HEIGHT_TO_WIDTH), 1)
+  hero.style.setProperty('--flight-scale', flightScale.toFixed(2))
 }
 
 function onScroll() {
@@ -107,11 +111,13 @@ onMounted(() => {
     return
   }
   window.addEventListener('scroll', onScroll, { passive: true })
+  window.addEventListener('resize', onScroll)
   updateSpread()
 })
 
 onBeforeUnmount(() => {
   window.removeEventListener('scroll', onScroll)
+  window.removeEventListener('resize', onScroll)
   cancelAnimationFrame(spreadFrame)
 })
 </script>

@@ -311,3 +311,9 @@ main:focus {
     @slot;
   }
 }
+
+@custom-variant bands-hero-tall-motion {
+  @media (prefers-reduced-motion: no-preference) and (max-width: 767px) and (orientation: portrait) {
+    @slot;
+  }
+}
